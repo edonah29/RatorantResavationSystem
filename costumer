@@ -1,0 +1,45 @@
+public class Customer {
+    private final int id;
+    private String name;
+    private String phone;
+
+    public Customer(int id, String name, String phone) {
+        if (id <= 0) {
+            throw new IllegalArgumentException("Customer ID must be positive.");
+        }
+        this.id = id;
+        setName(name);
+        setPhone(phone);
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Customer name cannot be empty.");
+        }
+        this.name = name.trim();
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        if (phone == null || !phone.trim().matches("[0-9+() -]{7,20}")) {
+            throw new IllegalArgumentException("Enter a valid phone number.");
+        }
+        this.phone = phone.trim();
+    }
+
+    @Override
+    public String toString() {
+        return "Customer ID: " + id + " | Name: " + name + " | Phone: " + phone;
+    }
+}
